@@ -1,4 +1,4 @@
-﻿#if KKS
+﻿
 using System;
 using System.Reflection;
 using HarmonyLib;
@@ -115,4 +115,3 @@ namespace KKAPI.Utilities
         }
     }
 }
-#endif
