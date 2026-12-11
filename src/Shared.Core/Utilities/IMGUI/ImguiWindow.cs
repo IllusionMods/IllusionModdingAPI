@@ -34,19 +34,6 @@ namespace KKAPI.Utilities
             GUI.skin = IMGUIUtils.SolidBackgroundGuiSkin;
 
             WindowRect = GUILayout.Window(WindowId, WindowRect, DrawContentsInt, Title);
-            if (WindowRect.width < MinimumSize.x)
-            {
-                var rect = WindowRect;
-                rect.width = MinimumSize.x;
-                WindowRect = rect;
-            }
-
-            if (WindowRect.height < MinimumSize.y)
-            {
-                var rect = WindowRect;
-                rect.height = MinimumSize.y;
-                WindowRect = rect;
-            }
 
             GUI.skin = skin;
         }
@@ -73,6 +60,29 @@ namespace KKAPI.Utilities
             }
 
             WindowRect = IMGUIUtils.DragResizeEatWindow(id, WindowRect);
+
+            if (WindowRect.width < MinimumSize.x)
+            {
+                var rect = WindowRect;
+                rect.width = MinimumSize.x;
+                WindowRect = rect;
+            }
+
+            if (WindowRect.height < MinimumSize.y)
+            {
+                var rect = WindowRect;
+                rect.height = MinimumSize.y;
+                WindowRect = rect;
+            }
+
+            var allowedPositions = new Rect(-WindowRect.width + 50, -WindowRect.height + 50, Screen.width - 50, Screen.height - 50);
+            if (!allowedPositions.Contains(WindowRect.position, true))
+            {
+                var rect = WindowRect;
+                rect.x = Mathf.Clamp(rect.x, allowedPositions.x, allowedPositions.width);
+                rect.y = Mathf.Clamp(rect.y, allowedPositions.y, allowedPositions.height);
+                WindowRect = rect;
+            }
         }
 
         /// <summary>
