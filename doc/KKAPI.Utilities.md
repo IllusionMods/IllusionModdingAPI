@@ -83,6 +83,44 @@ Static Methods
 | `Vector3[]` | ResamplePoly(`Vector3[]` points, `Int32` count, `Boolean` smooth = False, `Func<Vector3, Vector3, Vector3, Vector3, Single, Vector3>` solver = null) | Resamples a polyline represented by a set of 3D points into a specified number of evenly spaced points, with optional smoothing. | 
 
 
+## `EasyImguiWindow`
+
+An abstraction for IMGUI windows that handles all of the extra stuff like dragging, scaling and tooltips.  Remember to call OnGUI in your MonoBehaviour's OnGUI method!  Turn drawing the window on and off by setting the Enable property (off by default).
+```csharp
+public abstract class KKAPI.Utilities.EasyImguiWindow
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | Enabled | Is the window enabled and should be drawn? | 
+| `Vector2` | MinimumSize | Minimum size of the window. | 
+| `GUISkin` | Skin | GUI skin used for the window. Defaults to IMGUIUtils.SolidBackgroundGuiSkin. | 
+| `String` | Title | Title of the window. | 
+| `Int32` | WindowId | ID of the window, set to a random number by default. | 
+| `Rect` | WindowRect | Position and size of the window. | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `void` | DrawContents() | Draw contents of the IMGUI window (this is inside the GUILayout.Window func).  Use GUILayout instead of GUI, and expect the window size to change during runtime. | 
+| `Rect` | GetDefaultWindowRect(`Rect` screenRect) | Should return the initial desired size of the window, adjusted to fit inside the screen space. | 
+| `void` | OnGUI() | Make sure to call base.OnGUI when overriding! | 
+| `void` | ResetWindowRect() | Reset the window rect (position and size) to its default value. | 
+
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `EasyImguiWindow` | Create(`String` title, `Action<EasyImguiWindow>` drawContents, `Func<Rect, Rect>` getDefaultWindowRect) | Creates a new EasyImguiWindow instance without the need of creating a new custom class.  Remember to call its OnGUI in your MonoBehaviour's OnGUI method! | 
+| `EasyImguiWindow` | Create(`String` title, `Action<EasyImguiWindow>` drawContents, `Func<Rect, Rect>` getDefaultWindowRect, `ConfigEntry<Rect>` windowRectSetting, `ConfigEntry<Boolean>` enableSetting = null) | Creates a new EasyImguiWindow instance without the need of creating a new custom class.  Remember to call its OnGUI in your MonoBehaviour's OnGUI method! | 
+
+
 ## `Extensions`
 
 General utility extensions that don't fit in other categories.
@@ -301,6 +339,30 @@ Static Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `MEMORYSTATUSEX` | GetCurrentStatus() | Can return null if the call fails for whatever reason | 
+
+
+## `MeshUtils`
+
+Utility methods for working with meshes.
+```csharp
+public static class KKAPI.Utilities.MeshUtils
+
+```
+
+Static Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | IsForcingReadable | True while a `KKAPI.Utilities.MeshUtils.ForceReadable` scope (or `KKAPI.Utilities.MeshUtils.WithReadAccess(UnityEngine.Mesh,System.Action{UnityEngine.Mesh})`) is active  and meshes are readable. | 
+
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `IDisposable` | ForceReadable() | Makes every mesh readable until the returned object is disposed, for reading several meshes at once:  <c>using (MeshUtils.ForceReadable()) { ... }</c> | 
+| `void` | WithReadAccess(this `Mesh` mesh, `Action<Mesh>` action) | Runs `` with `` readable, even if it is marked as not readable  (isReadable == false). Inside the action, mesh data can be read (vertices, normals, uv, triangles, blendshapes, ...).  While the action runs, <b>every</b> mesh is readable, not only ``: the read check is lifted globally  and restored right after. If the mesh is readable already, the action is run directly. | 
+| `T` | WithReadAccess(this `Mesh` mesh, `Func<Mesh, T>` func) | Runs `` with `` readable, even if it is marked as not readable  (isReadable == false). Inside the action, mesh data can be read (vertices, normals, uv, triangles, blendshapes, ...).  While the action runs, <b>every</b> mesh is readable, not only ``: the read check is lifted globally  and restored right after. If the mesh is readable already, the action is run directly. | 
 
 
 ## `ObservableExtensions`
