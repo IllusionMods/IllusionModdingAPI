@@ -11,13 +11,13 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v1
+      uses: actions/checkout@v4
       
     - name: Setup Nuget
       uses: nuget/setup-nuget@v1
 
     - name: Setup MSBuild # Needed by Build NativeHelper
-      uses: microsoft/setup-msbuild@v1
+      uses: microsoft/setup-msbuild@v2
 
     - name: Install .NET Framework 4.6 targeting pack
       shell: pwsh
@@ -32,19 +32,16 @@ jobs:
         msbuild Helper.vcxproj /p:Configuration=Release /p:Platform=x64
         if ($LASTEXITCODE -ne 0) { throw "NativeHelper build failed with exit code $LASTEXITCODE" }
     
-    - name: Nuget pack
+    - name: Build and pack
+      # Only SDK-style C# projects are packed. Helper.vcxproj cannot be loaded by the dotnet CLI and was built above.
       working-directory: ./src
       shell: pwsh
       run: |
         $ErrorActionPreference = 'Stop'
-        nuget restore
-        if ($LASTEXITCODE -ne 0) { throw "nuget restore failed with exit code $LASTEXITCODE" }
-
-        Get-ChildItem -Recurse -Filter *.nuspec | ForEach-Object {
-          $proj = Join-Path $_.DirectoryName ($_.BaseName + '.csproj')
-          nuget pack $proj -build -properties Configuration=Release -OutputDirectory "../bin"
+        Get-ChildItem -Recurse -Filter *.csproj | Where-Object { $_.FullName -notmatch '\\(obj|bin|packages)\\' } | ForEach-Object {
+          dotnet pack $_.FullName -c Release -o ../bin
           if ($LASTEXITCODE -ne 0) {
-            throw "nuget pack failed for $proj with exit code $LASTEXITCODE"
+            throw "dotnet pack failed for $($_.FullName) with exit code $LASTEXITCODE"
           }
         }
 
@@ -52,4 +49,6 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: ${{ github.event.repository.name }}_${{ github.sha }}
-        path: bin/**/*.*
+        path: |
+          bin/**
+          !bin/**/*.zip
