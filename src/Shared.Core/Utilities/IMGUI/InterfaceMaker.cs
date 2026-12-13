@@ -35,7 +35,6 @@ namespace KKAPI.Utilities
 
         private static GUISkin CreateSkin(bool lightVersion)
         {
-            // Reflection because unity 4.x refuses to instantiate if built with newer versions of UnityEngine
             var newSkin = Object.Instantiate(GUI.skin);
             Object.DontDestroyOnLoad(newSkin);
 
