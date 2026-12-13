@@ -1,11 +1,11 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>net46</TargetFramework>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="ExtensibleSaveFormat.AIGirl" Version="19.4.0" />
-		<PackageReference Include="IllusionLibs.AIGirl.AllPackages" Version="*" />
+		<PackageReference Include="ExtensibleSaveFormat.AIGirl" Version="19.4.0" IncludeAssets="all" PrivateAssets="none" />
+		<PackageReference Include="IllusionLibs.AIGirl.AllPackages" Version="*" IncludeAssets="all" PrivateAssets="none" />
 	</ItemGroup>
 
 	<Import Project="..\Shared.Core\Shared.Core.projitems" Label="Shared" />

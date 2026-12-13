@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>net35</TargetFramework>
 	</PropertyGroup>
@@ -16,8 +16,8 @@
 	</ItemGroup>
 	
 	<ItemGroup>
-		<PackageReference Include="ExtensibleSaveFormat.PlayHome" Version="19.4.0" />
-		<PackageReference Include="IllusionLibs.PlayHome.AllPackages" Version="*" />
+		<PackageReference Include="ExtensibleSaveFormat.PlayHome" Version="19.4.0" IncludeAssets="all" PrivateAssets="none" />
+		<PackageReference Include="IllusionLibs.PlayHome.AllPackages" Version="*" IncludeAssets="all" PrivateAssets="none" />
 	</ItemGroup>
 
 	<Import Project="..\Shared.CharaStudio\Shared.CharaStudio.projitems" Label="Shared" />
