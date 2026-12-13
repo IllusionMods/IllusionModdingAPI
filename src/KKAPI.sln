@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36518.9 d17.14
+VisualStudioVersion = 17.14.36518.9
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KKAPI", "KKAPI\KKAPI.csproj", "{74C2DB86-55BB-47B4-9805-51B5B992EF35}"
 	ProjectSection(ProjectDependencies) = postProject
@@ -102,23 +102,23 @@ Global
 	EndGlobalSection
 	GlobalSection(SharedMSBuildProjectFiles) = preSolution
 		Shared.KKalike\Shared.KKalike.projitems*{16441a78-1945-4d7c-b3f4-333bab848211}*SharedItemsImports = 13
-		Shared.AIalike\Shared.AIalike.projitems*{32333d00-1e55-4714-ad80-291b514a4f6e}*SharedItemsImports = 4
-		Shared.CharaStudio\Shared.CharaStudio.projitems*{32333d00-1e55-4714-ad80-291b514a4f6e}*SharedItemsImports = 4
-		Shared.Core\Shared.Core.projitems*{32333d00-1e55-4714-ad80-291b514a4f6e}*SharedItemsImports = 4
-		Shared.AIalike\Shared.AIalike.projitems*{601f5cca-63fa-4e77-a7c5-16591977578f}*SharedItemsImports = 4
-		Shared.CharaStudio\Shared.CharaStudio.projitems*{601f5cca-63fa-4e77-a7c5-16591977578f}*SharedItemsImports = 4
-		Shared.Core\Shared.Core.projitems*{601f5cca-63fa-4e77-a7c5-16591977578f}*SharedItemsImports = 4
-		Shared.CharaStudio\Shared.CharaStudio.projitems*{74c2db86-55bb-47b4-9805-51b5b992ef35}*SharedItemsImports = 4
-		Shared.Core\Shared.Core.projitems*{74c2db86-55bb-47b4-9805-51b5b992ef35}*SharedItemsImports = 4
-		Shared.KKalike\Shared.KKalike.projitems*{74c2db86-55bb-47b4-9805-51b5b992ef35}*SharedItemsImports = 4
+		Shared.AIalike\Shared.AIalike.projitems*{32333d00-1e55-4714-ad80-291b514a4f6e}*SharedItemsImports = 5
+		Shared.CharaStudio\Shared.CharaStudio.projitems*{32333d00-1e55-4714-ad80-291b514a4f6e}*SharedItemsImports = 5
+		Shared.Core\Shared.Core.projitems*{32333d00-1e55-4714-ad80-291b514a4f6e}*SharedItemsImports = 5
+		Shared.AIalike\Shared.AIalike.projitems*{601f5cca-63fa-4e77-a7c5-16591977578f}*SharedItemsImports = 5
+		Shared.CharaStudio\Shared.CharaStudio.projitems*{601f5cca-63fa-4e77-a7c5-16591977578f}*SharedItemsImports = 5
+		Shared.Core\Shared.Core.projitems*{601f5cca-63fa-4e77-a7c5-16591977578f}*SharedItemsImports = 5
+		Shared.CharaStudio\Shared.CharaStudio.projitems*{74c2db86-55bb-47b4-9805-51b5b992ef35}*SharedItemsImports = 5
+		Shared.Core\Shared.Core.projitems*{74c2db86-55bb-47b4-9805-51b5b992ef35}*SharedItemsImports = 5
+		Shared.KKalike\Shared.KKalike.projitems*{74c2db86-55bb-47b4-9805-51b5b992ef35}*SharedItemsImports = 5
 		Shared.CharaStudio\Shared.CharaStudio.projitems*{a4b901df-f460-4510-8e04-8b3666990222}*SharedItemsImports = 13
-		Shared.CharaStudio\Shared.CharaStudio.projitems*{b0aa6926-d9a2-40b8-8100-cceb9a17ff10}*SharedItemsImports = 4
+		Shared.CharaStudio\Shared.CharaStudio.projitems*{b0aa6926-d9a2-40b8-8100-cceb9a17ff10}*SharedItemsImports = 5
 		Shared.Core\Shared.Core.projitems*{bd697c6c-a7d7-4307-a227-ccafc95c8744}*SharedItemsImports = 13
 		Shared.AIalike\Shared.AIalike.projitems*{bed55866-7531-4cc4-ba58-f406d901d3e8}*SharedItemsImports = 13
-		Shared.CharaStudio\Shared.CharaStudio.projitems*{c275954f-05f9-4aff-8290-e8190b54a602}*SharedItemsImports = 4
-		Shared.Core\Shared.Core.projitems*{c275954f-05f9-4aff-8290-e8190b54a602}*SharedItemsImports = 4
-		Shared.KKalike\Shared.KKalike.projitems*{c275954f-05f9-4aff-8290-e8190b54a602}*SharedItemsImports = 4
-		Shared.Core\Shared.Core.projitems*{f4928b3c-e2b0-4aec-9fbc-327bb2a0e6bb}*SharedItemsImports = 4
-		Shared.KKalike\Shared.KKalike.projitems*{f4928b3c-e2b0-4aec-9fbc-327bb2a0e6bb}*SharedItemsImports = 4
+		Shared.CharaStudio\Shared.CharaStudio.projitems*{c275954f-05f9-4aff-8290-e8190b54a602}*SharedItemsImports = 5
+		Shared.Core\Shared.Core.projitems*{c275954f-05f9-4aff-8290-e8190b54a602}*SharedItemsImports = 5
+		Shared.KKalike\Shared.KKalike.projitems*{c275954f-05f9-4aff-8290-e8190b54a602}*SharedItemsImports = 5
+		Shared.Core\Shared.Core.projitems*{f4928b3c-e2b0-4aec-9fbc-327bb2a0e6bb}*SharedItemsImports = 5
+		Shared.KKalike\Shared.KKalike.projitems*{f4928b3c-e2b0-4aec-9fbc-327bb2a0e6bb}*SharedItemsImports = 5
 	EndGlobalSection
 EndGlobal
