@@ -1,28 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>net35</TargetFramework>
-		<OutputType>Library</OutputType>
-		<RootNamespace>KKAPI</RootNamespace>
-		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-		<DebugType>embedded</DebugType>
-		<OutputPath>..\..\bin\</OutputPath>
-		<DefineConstants>TRACE;DEBUG;PH</DefineConstants>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-		<DebugType>embedded</DebugType>
-		<OutputPath>..\..\bin\</OutputPath>
-		<DefineConstants>TRACE;PH</DefineConstants>
-		<DebugSymbols>true</DebugSymbols>
-		<DocumentationFile>..\..\bin\PHAPI.xml</DocumentationFile>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-	</PropertyGroup>
+
 	<ItemGroup>
-		<Compile Include="..\Shared.Core\Constants.cs">
-			<Link>Constants.cs</Link>
-		</Compile>
 		<Compile Include="..\Shared.Core\KoikatuAPIBase.cs">
 			<Link>KoikatuAPIBase.cs</Link>
 		</Compile>
@@ -33,13 +14,11 @@
 			<Link>Utilities\%(RecursiveDir)%(FileName)%(Extension)</Link>
 		</EmbeddedResource>
 	</ItemGroup>
+	
 	<ItemGroup>
 		<PackageReference Include="ExtensibleSaveFormat.PlayHome" Version="19.4.0" />
 		<PackageReference Include="IllusionLibs.PlayHome.AllPackages" Version="*" />
-		<PackageReference Include="IllusionLibs.XUnity.AutoTranslator.Plugin.Core" Version="4.18.0" />
 	</ItemGroup>
+
 	<Import Project="..\Shared.CharaStudio\Shared.CharaStudio.projitems" Label="Shared" />
-	<PropertyGroup>
-		<PostBuildEvent>IF EXIST $(SolutionDir)PostBuild.bat CALL "$(SolutionDir)PostBuild.bat" $(TargetPath) PH</PostBuildEvent>
-	</PropertyGroup>
 </Project>

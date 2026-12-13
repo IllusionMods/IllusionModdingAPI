@@ -1,44 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>net35</TargetFramework>
-		<OutputType>Library</OutputType>
-		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-		<DebugType>embedded</DebugType>
-		<OutputPath>..\..\bin\</OutputPath>
-		<DefineConstants>TRACE;DEBUG;KK</DefineConstants>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-		<DocumentationFile>..\..\bin\KKAPI.xml</DocumentationFile>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-		<DebugType>embedded</DebugType>
-		<OutputPath>..\..\bin\</OutputPath>
-		<DefineConstants>TRACE;KK</DefineConstants>
-		<DocumentationFile>..\..\bin\KKAPI.xml</DocumentationFile>
-		<DebugSymbols>true</DebugSymbols>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-	</PropertyGroup>
-	<ItemGroup>
-		<None Include="..\.editorconfig">
-			<Link>.editorconfig</Link>
-		</None>
-	</ItemGroup>
+
 	<ItemGroup>
 		<PackageReference Include="ExtensibleSaveFormat.Koikatu" Version="19.4.0" />
 		<PackageReference Include="IllusionLibs.Koikatu.AllPackages" Version="*" />
-		<PackageReference Include="IllusionLibs.XUnity.AutoTranslator.Plugin.Core" Version="4.18.0" />
 		<PackageReference Include="KoikatuCompatibilityAnalyzer" Version="1.1.0" />
 	</ItemGroup>
+
 	<Import Project="..\Shared.Core\Shared.Core.projitems" Label="Shared" />
 	<Import Project="..\Shared.KKalike\Shared.KKalike.projitems" Label="Shared" />
 	<Import Project="..\Shared.CharaStudio\Shared.CharaStudio.projitems" Label="Shared" />
-	<PropertyGroup>
-		<PostBuildEvent>
-			IF EXIST "D:\SVN\ManlyMarco_Forks\MarkdownGenerator\bin\Debug\MarkdownGenerator.exe" (
-			"D:\SVN\ManlyMarco_Forks\MarkdownGenerator\bin\Debug\MarkdownGenerator.exe" "$(SolutionDir)..\bin\KKAPI.dll" "$(SolutionDir)..\doc"
-			)
-			IF EXIST $(SolutionDir)PostBuild.bat CALL "$(SolutionDir)PostBuild.bat" $(TargetPath) KK
-		</PostBuildEvent>
-	</PropertyGroup>
 </Project>

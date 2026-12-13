@@ -1,33 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>net46</TargetFramework>
-		<OutputType>Library</OutputType>
-		<RootNamespace>KKAPI</RootNamespace>
-		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-		<DebugType>embedded</DebugType>
-		<OutputPath>..\..\bin\</OutputPath>
-		<DefineConstants>TRACE;DEBUG;EC</DefineConstants>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-		<DocumentationFile>..\..\bin\ECAPI.xml</DocumentationFile>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-		<DebugType>embedded</DebugType>
-		<OutputPath>..\..\bin\</OutputPath>
-		<DefineConstants>TRACE;EC</DefineConstants>
-		<DocumentationFile>..\..\bin\ECAPI.xml</DocumentationFile>
-		<DebugSymbols>true</DebugSymbols>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-	</PropertyGroup>
+
 	<ItemGroup>
 		<PackageReference Include="ExtensibleSaveFormat.EmotionCreators" Version="19.4.0" />
 		<PackageReference Include="IllusionLibs.EmotionCreators.AllPackages" Version="*" />
-		<PackageReference Include="IllusionLibs.XUnity.AutoTranslator.Plugin.Core" Version="4.18.0" />
 	</ItemGroup>
+
 	<Import Project="..\Shared.Core\Shared.Core.projitems" Label="Shared" />
 	<Import Project="..\Shared.KKalike\Shared.KKalike.projitems" Label="Shared" />
-	<PropertyGroup>
-		<PostBuildEvent>IF EXIST $(SolutionDir)PostBuild.bat CALL "$(SolutionDir)PostBuild.bat" $(TargetPath) EC</PostBuildEvent>
-	</PropertyGroup>
 </Project>

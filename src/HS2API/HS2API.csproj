@@ -1,34 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>net46</TargetFramework>
-		<OutputType>Library</OutputType>
-		<RootNamespace>KKAPI</RootNamespace>
-		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-		<DebugType>embedded</DebugType>
-		<OutputPath>..\..\bin\</OutputPath>
-		<DefineConstants>TRACE;DEBUG;HS2</DefineConstants>
-		<DocumentationFile></DocumentationFile>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-		<DebugType>embedded</DebugType>
-		<OutputPath>..\..\bin\</OutputPath>
-		<DefineConstants>TRACE;HS2</DefineConstants>
-		<DocumentationFile>..\..\bin\HS2API.xml</DocumentationFile>
-		<DebugSymbols>true</DebugSymbols>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-	</PropertyGroup>
+
 	<ItemGroup>
 		<PackageReference Include="ExtensibleSaveFormat.HoneySelect2" Version="19.4.0" />
 		<PackageReference Include="IllusionLibs.HoneySelect2.AllPackages" Version="*" />
-		<PackageReference Include="IllusionLibs.XUnity.AutoTranslator.Plugin.Core" Version="4.18.0" />
 	</ItemGroup>
+
 	<Import Project="..\Shared.Core\Shared.Core.projitems" Label="Shared" />
 	<Import Project="..\Shared.CharaStudio\Shared.CharaStudio.projitems" Label="Shared" />
 	<Import Project="..\Shared.AIalike\Shared.AIalike.projitems" Label="Shared" />
-	<PropertyGroup>
-		<PostBuildEvent>IF EXIST $(SolutionDir)PostBuild.bat CALL "$(SolutionDir)PostBuild.bat" $(TargetPath) HS2</PostBuildEvent>
-	</PropertyGroup>
 </Project>

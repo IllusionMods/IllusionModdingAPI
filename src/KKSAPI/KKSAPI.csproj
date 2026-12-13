@@ -1,35 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>net46</TargetFramework>
-		<OutputType>Library</OutputType>
-		<RootNamespace>KKAPI</RootNamespace>
-		<AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
-		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-		<DebugType>embedded</DebugType>
-		<OutputPath>..\..\bin\</OutputPath>
-		<DefineConstants>TRACE;DEBUG;KKS</DefineConstants>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-		<DocumentationFile>..\..\bin\KKSAPI.xml</DocumentationFile>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-		<DebugType>embedded</DebugType>
-		<OutputPath>..\..\bin\</OutputPath>
-		<DefineConstants>TRACE;KKS</DefineConstants>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-		<DocumentationFile>..\..\bin\KKSAPI.xml</DocumentationFile>
-		<DebugSymbols>true</DebugSymbols>
-	</PropertyGroup>
+
 	<ItemGroup>
 		<PackageReference Include="ExtensibleSaveFormat.KoikatsuSunshine" Version="19.4.0" />
 		<PackageReference Include="IllusionLibs.KoikatsuSunshine.AllPackages" Version="*" />
-		<PackageReference Include="IllusionLibs.XUnity.AutoTranslator.Plugin.Core" Version="4.18.0" />
 	</ItemGroup>
+
 	<Import Project="..\Shared.Core\Shared.Core.projitems" Label="Shared" />
 	<Import Project="..\Shared.KKalike\Shared.KKalike.projitems" Label="Shared" />
 	<Import Project="..\Shared.CharaStudio\Shared.CharaStudio.projitems" Label="Shared" />
-	<PropertyGroup>
-		<PostBuildEvent>IF EXIST $(SolutionDir)PostBuild.bat CALL "$(SolutionDir)PostBuild.bat" $(TargetPath) KKS</PostBuildEvent>
-	</PropertyGroup>
 </Project>
