@@ -35,21 +35,19 @@ jobs:
         if ($LASTEXITCODE -ne 0) { throw "NativeHelper build failed with exit code $LASTEXITCODE" }
     
     - name: Nuget pack
+      # Only SDK-style C# projects are packed. Helper.vcxproj is excluded because the dotnet CLI cannot load C++ projects;
       working-directory: ./src
       shell: pwsh
       run: |
         $ErrorActionPreference = 'Stop'
-        nuget restore
-        if ($LASTEXITCODE -ne 0) { throw "nuget restore failed with exit code $LASTEXITCODE" }
-
-        Get-ChildItem -Recurse -Filter *.nuspec | ForEach-Object {
-          $proj = Join-Path $_.DirectoryName ($_.BaseName + '.csproj')
-          nuget pack $proj -build -properties Configuration=Release
+        $outDir = Join-Path (Get-Location) 'nupkgs'
+        Get-ChildItem -Recurse -Filter *.csproj | ForEach-Object {
+          dotnet pack $_.FullName -c Release -o $outDir
           if ($LASTEXITCODE -ne 0) {
-            throw "nuget pack failed for $proj with exit code $LASTEXITCODE"
+            throw "dotnet pack failed for $($_.FullName) with exit code $LASTEXITCODE"
           }
         }
-        
+
     - name: Nuget push
       working-directory: ./src
       env:
@@ -57,4 +55,4 @@ jobs:
         NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
       run: |
         nuget sources update -name "IllusionMods" -username "token" -password ${env:NUGET_TOKEN}
-        nuget push *.nupkg -apikey key -noninteractive -skipduplicate -src ${env:NUGET_URL}
+        nuget push nupkgs\*.nupkg -apikey key -noninteractive -skipduplicate -src ${env:NUGET_URL}

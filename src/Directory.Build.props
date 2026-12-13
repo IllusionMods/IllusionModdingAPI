@@ -1,14 +1,105 @@
 <Project>
+	<PropertyGroup>
+		<!-- This is the master version, only change this one -->
+		<Version>1.49</Version>
+
+		<!-- Sets the 'Company' field on the dll file -->
+		<Authors>https://github.com/IllusionMods/IllusionModdingAPI</Authors>
+		<!-- Sets the 'Copyright' field on the dll file -->
+		<Copyright>Copyright LGPL-3.0 © 2018</Copyright>
+		<!-- Sets the 'Product name' field on the dll file -->
+		<Product>$(MSBuildProjectName)</Product>
+		<!-- Sets the 'File description' field on the dll file -->
+		<AssemblyTitle>Modding API for games by Illusion</AssemblyTitle>
+
+		<RootNamespace>KKAPI</RootNamespace>
+
+		<OutputPath>..\..\bin\$(MSBuildProjectName)\</OutputPath>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+		<OutputType>Library</OutputType>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+
+		<Deterministic>true</Deterministic>
+		<DebugSymbols>true</DebugSymbols>
+		<DebugType>embedded</DebugType>
+		<FileAlignment>512</FileAlignment>
+
+		<!-- NuGet packaging properties -->
+		<PackageId>IllusionModdingAPI.$(MSBuildProjectName)</PackageId>
+		<PackageVersion>$(Version)</PackageVersion>
+		<PackageDescription>$(AssemblyTitle)</PackageDescription>
+		<PackageProjectUrl>$(Authors)</PackageProjectUrl>
+		<PackageLicenseExpression>LGPL-3.0-only</PackageLicenseExpression>
+		<PackageCopyright>$(Copyright)</PackageCopyright>
+		<Company>$(Authors)</Company>
+		<RepositoryUrl>$(Authors)</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<PostBuildEvent>IF EXIST $(SolutionDir)PostBuild.bat CALL "$(SolutionDir)PostBuild.bat" $(TargetPath) $(MSBuildProjectName.Replace('API',''))</PostBuildEvent>
+	</PropertyGroup>
+
+	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+		<Optimize>true</Optimize>
+		<GenerateDocumentationFile>True</GenerateDocumentationFile>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(MSBuildProjectName.EndsWith(`API`))' == 'True'">
+		<!--Add constants based on the project name e.g. KK-KKS.Fix_DynamicBones -> KK;KKS;Fix;DynamicBones-->
+		<DefineConstants>$(MSBuildProjectName.Replace('API',''))</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="IllusionLibs.BepInEx.Mono.Cecil" Version="0.10.4.1" IncludeAssets="all" PrivateAssets="none" />
+		<PackageReference Include="IllusionLibs.BepInEx.MonoMod" Version="22.1.29.1" IncludeAssets="all" PrivateAssets="none" />
+		<PackageReference Include="IllusionLibs.XUnity.AutoTranslator.Plugin.Core" Version="4.18.0" IncludeAssets="all" PrivateAssets="none" />
+	</ItemGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Delete Files="$(OutputPath)\$(MSBuildProjectName).deps.json" />
+	</Target>
+
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(MSBuildProjectName.EndsWith(`API`))' == 'True'">
 		<Copy DestinationFiles="$(TargetDir)\$(MSBuildProjectName).NativeHelper.dll" SourceFiles="..\Helper\bin\NativeHelper.dll" />
 	</Target>
-	
+
+	<Target Name="SkipAllRefs" AfterTargets="ResolveReferences">
+		<ItemGroup>
+			<ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" />
+		</ItemGroup>
+	</Target>
+
+	<!-- Create a release zip file (after successful Release build) -->
+	<Target Name="CreateReleaseZip" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' AND '$(MSBuildProjectName.EndsWith(`API`))' == 'True'">
+		<PropertyGroup>
+			<CopyDir>$(OutputPath)\..\TEMP_COPY_$(AssemblyName)</CopyDir>
+		</PropertyGroup>
+		<ItemGroup>
+			<BuildFiles Include="$(OutputPath)\*"/>
+		</ItemGroup>
+
+		<RemoveDir Directories="$(CopyDir)" />
+		<Copy DestinationFolder="$(CopyDir)\BepInEx\plugins" SourceFiles="@(BuildFiles)" />
+		<!-- https://learn.microsoft.com/en-us/visualstudio/msbuild/zipdirectory-task?view=vs-2022 -->
+		<ZipDirectory SourceDirectory="$(CopyDir)" DestinationFile="$(OutputPath)\..\$(AssemblyName)_v$(Version).zip" Overwrite="true" />
+		<RemoveDir Directories="$(CopyDir)" />
+	</Target>
+
 	<!-- Allow using of the csproj properties defined above in the code itself -->
 	<Target Name="AddGeneratedConstantsFile" BeforeTargets="BeforeCompile;CoreCompile" Inputs="$(MSBuildAllProjects)" Outputs="$(IntermediateOutputPath)GeneratedConstantsFile.cs">
 		<PropertyGroup>
 			<GeneratedText>
 				<![CDATA[namespace $(RootNamespace) {
-    internal static class Constants2 {
+    internal static class Constants {
+        public const string Version = "$(Version)"%3B
+        public const string Name = "$(Product)"%3B
+		public const string GUID = "marco.kkapi"%3B
+        public const string Description = "$(AssemblyTitle)"%3B
+        public const string Website = "$(Authors)"%3B
+        public const string Copyright = "$(Copyright)"%3B
         public const string NativeHelperFilename = "$(MSBuildProjectName).NativeHelper.dll"%3B
     }
 }]]>
