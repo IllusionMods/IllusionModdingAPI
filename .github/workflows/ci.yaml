@@ -52,3 +52,4 @@ jobs:
         path: |
           bin/**
           !bin/**/*.zip
+          !bin/**/*.nupkg
