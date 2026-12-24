@@ -42,6 +42,10 @@ namespace KKAPI.MainGame
 
         private static readonly List<ActionIconEntry> _entries = new List<ActionIconEntry>();
 
+        // Used to open only one icon per click if the player is in range of multiple icons.
+        // Player.isActionNow is not enough because it depends on the OnOpen action if and when it's set.
+        private static int _lastOpenedFrame = -1;
+
         public static IDisposable AddActionIcon(int mapNo, Vector3 position, Sprite iconOn, Sprite iconOff, Action onOpen, Action<TriggerEnterExitEvent> onCreated = null, bool delayed = true, bool immediate = false)
         {
             if (iconOn == null) throw new ArgumentNullException(nameof(iconOn));
@@ -142,8 +146,11 @@ namespace KKAPI.MainGame
                         rendererIcon.enabled = isVisible;
 
                     // Check if player clicked this point
-                    if (isVisible && playerInRange && ActionInput.isAction && !player.isActionNow)
+                    if (isVisible && playerInRange && ActionInput.isAction && !player.isActionNow && _lastOpenedFrame != Time.frameCount)
+                    {
+                        _lastOpenedFrame = Time.frameCount;
                         iconEntry.OnOpen();
+                    }
                 })
                 .AddTo(evt);
 
